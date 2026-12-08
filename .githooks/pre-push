@@ -1,0 +1,6 @@
+#!/bin/sh
+# Block pushes that contain garbled text (mojibake / invalid UTF-8).
+node scripts/check-encoding.mjs || {
+  echo "pre-push: fix with 'node scripts/check-encoding.mjs --fix', commit, then push again." >&2
+  exit 1
+}
